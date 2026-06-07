@@ -2336,7 +2336,6 @@ void FHECKKSRNS::ExtendCiphertext(std::vector<DCRTPoly>& ctxtDCRTs, const Crypto
 
         tmp[0] = ctxtDCRTs_modq[0].GetElementAtIndex(0);
 
-#pragma omp parallel for num_threads(OpenFHEParallelControls.GetThreadLimit(tmp[0].GetAllElements().size()))
         for (auto& el : tmp[0].GetAllElements())
             el *= qjProduct;
 
